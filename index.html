@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#03090b">
+<title>⚔️ ÁNGELES CAÍDOS ☠️🪽 · LATAM 1</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   🎨 TEMA CYAN NEON — ÁNGELES CAÍDOS
+   ========================================================================== */
+:root {
+  --primary: #00f3ff;
+  --primary-glow: rgba(0, 243, 255, 0.5);
+  --secondary: #0077ff;
+  --secondary-glow: rgba(0, 119, 255, 0.5);
+  --warning: #ffd700;
+  --warning-glow: rgba(255, 215, 0, 0.5);
+  --info: #00b4ff;
+  --info-glow: rgba(0, 180, 255, 0.4);
+  
+  --bg-dark: #03090b;
+  --bg-panel: rgba(8, 16, 20, 0.72);
+  --bg-panel-hover: rgba(12, 24, 30, 0.78);
+  
+  --text-main: #ffffff;
+  --text-muted: #9ab0b8;
+  
+  --success: #00ff9d;
+  --success-glow: rgba(0, 255, 157, 0.4);
+  --danger: #ff2a6d;
+  --danger-glow: rgba(255, 42, 109, 0.4);
+  
+  --border-radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes neon-shift {
+  0% { border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
+  50% { border-color: var(--secondary); box-shadow: 0 0 15px var(--secondary-glow); }
+  100% { border-color: var(--primary); box-shadow: 0 0 8px var(--primary-glow); }
+}
+
+@keyframes text-shift {
+  0% { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+  50% { color: var(--secondary); text-shadow: 0 0 15px var(--secondary-glow); }
+  100% { color: var(--primary); text-shadow: 0 0 10px var(--primary-glow); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { opacity: 1; box-shadow: 0 0 5px var(--danger-glow); }
+  50% { opacity: 0.6; box-shadow: 0 0 20px var(--danger-glow); }
+}
+
+@keyframes pulse-info {
+  0%, 100% { opacity: 1; box-shadow: 0 0 5px var(--info-glow); }
+  50% { opacity: 0.7; box-shadow: 0 0 15px var(--info-glow); }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+/* ==========================================================================
+   🖼️ WALLPAPER: colocá tu wallpaper.jpg en la misma carpeta del HTML
+   ========================================================================== */
+body {
+  margin: 0;
+  color: var(--text-main);
+  font-family: 'Oswald', Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--bg-dark);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: #05090b url('wallpaper.jpg') center/cover no-repeat;
+  z-index: -2;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at top, rgba(0, 243, 255, 0.10), transparent 60%),
+    linear-gradient(180deg, rgba(3, 9, 11, 0.82), rgba(2, 6, 8, 0.90));
+  z-index: -1;
+  pointer-events: none;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+/* ==========================================================================
+   HEADER — IDENTIDAD DE LA FAMILIA
+   ========================================================================== */
+header {
+  text-align: center;
+  padding: 42px 20px 30px;
+  background: linear-gradient(180deg, rgba(3, 12, 15, 0.85), rgba(3, 10, 13, 0.55));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+header::after {
+  content: "";
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+  top: -160px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.family-line {
+  font-size: 12px;
+  letter-spacing: 6px;
+  color: var(--primary);
+  font-weight: 700;
+  text-shadow: 0 0 12px var(--primary-glow);
+  margin-bottom: 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font: clamp(34px, 9vw, 64px) 'Permanent Marker', cursive;
+  color: #eafdff;
+  text-shadow: 0 0 22px var(--primary-glow), 3px 3px 0 #003a44;
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  line-height: 1.15;
+}
+
+.logo span { color: var(--primary); text-shadow: 0 0 28px var(--primary-glow); }
+
+.header-chips {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.chip {
+  padding: 8px 18px;
+  border: 1px solid var(--primary);
+  border-radius: 50px;
+  background: rgba(0, 243, 255, 0.08);
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  animation: neon-shift 4s infinite alternate;
+  backdrop-filter: blur(6px);
+}
+
+.connection {
+  text-align: center;
+  padding: 8px;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  background: rgba(4, 10, 12, 0.9);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+  font-weight: 600;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  background: rgba(6, 14, 17, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav button {
+  background: rgba(10, 20, 24, 0.8);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  color: var(--text-muted);
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: var(--transition);
+}
+
+nav button.active {
+  color: #001318;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-color: transparent;
+  box-shadow: 0 0 20px var(--primary-glow);
+  font-weight: 700;
+}
+
+.container { max-width: 900px; margin: auto; padding: 20px; }
+
+/* PANELES GLASSMORPHISM (dejan ver el wallpaper) */
+.panel {
+  position: relative;
+  background: var(--bg-panel);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 243, 255, 0.22);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.panel:hover { border-color: rgba(0, 243, 255, 0.45); }
+
+.panel-corner-label {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: rgba(3, 9, 11, 0.95);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  padding: 6px 16px;
+  border-bottom-left-radius: 12px;
+  border-left: 1px solid var(--primary);
+  border-bottom: 1px solid var(--primary);
+  animation: neon-shift 3s infinite alternate;
+  z-index: 5;
+  text-transform: uppercase;
+}
+
+.panel h2 { font-size: 18px; margin: 0 0 20px; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+
+.text-success { color: var(--success); text-shadow: 0 0 10px var(--success-glow); }
+.text-danger { color: var(--danger); text-shadow: 0 0 10px var(--danger-glow); }
+.text-warning { color: var(--warning); text-shadow: 0 0 10px var(--warning-glow); }
+.text-info { color: var(--info); text-shadow: 0 0 10px var(--info-glow); }
+.text-muted { color: var(--text-muted); }
+.neon-text { color: var(--primary); text-shadow: 0 0 15px var(--primary-glow); animation: text-shift 3s infinite alternate; }
+
+.date-panel { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  background: rgba(4, 10, 12, 0.85);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  border-radius: 10px;
+  color: white;
+  outline: none;
+  transition: var(--transition);
+  font-size: 15px;
+}
+
+input:focus { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); }
+.date-panel input { max-width: 190px; margin: 0; }
+
+button { border: 0; border-radius: 10px; padding: 12px 16px; font-weight: 700; transition: var(--transition); letter-spacing: 0.5px; }
+button:active { transform: scale(0.96); }
+
+.primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #001318; box-shadow: 0 4px 15px var(--primary-glow); }
+.primary:hover { box-shadow: 0 6px 25px var(--primary-glow); transform: translateY(-1px); }
+
+.secondary { background: rgba(20, 30, 36, 0.9); color: white; border: 1px solid rgba(0, 243, 255, 0.3); }
+.secondary:hover { border-color: var(--primary); }
+
+.danger { background: rgba(255, 42, 109, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+.danger:hover { background: var(--danger); color: white; box-shadow: 0 0 15px var(--danger-glow); }
+
+.full { width: 100%; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+.stat {
+  background: rgba(4, 12, 15, 0.7);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  border-radius: 14px;
+  padding: 18px 8px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.stat:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); transform: translateY(-2px); }
+.stat span { display: block; color: var(--text-muted); font-size: 11px; letter-spacing: 1px; }
+.stat strong {
+  display: block;
+  font-size: 32px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.money { text-align: center; padding: 20px 8px 10px; border-top: 1px solid rgba(0, 243, 255, 0.2); margin-top: 20px; }
+.money span { display: block; color: var(--text-muted); font-size: 12px; letter-spacing: 3px; margin-bottom: 8px; }
+.money strong {
+  font-size: 38px;
+  background: linear-gradient(135deg, var(--success), var(--primary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 255, 157, 0.3));
+  font-weight: 800;
+}
+
+.section-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 16px; }
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-panel-hover);
+  border: 1px solid rgba(0, 243, 255, 0.18);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 10px;
+  transition: var(--transition);
+  backdrop-filter: blur(8px);
+}
+
+.person:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); transform: translateY(-2px); }
+
+.person.is-paid-daily { border-color: var(--success); background: linear-gradient(90deg, rgba(0, 255, 157, 0.10), rgba(8, 16, 20, 0.78)); }
+.person.is-paid-6days { border-color: var(--primary); background: linear-gradient(90deg, rgba(0, 243, 255, 0.10), rgba(8, 16, 20, 0.78)); }
+.person.is-paid-weekly { border-color: var(--warning); background: linear-gradient(90deg, rgba(255, 215, 0, 0.10), rgba(8, 16, 20, 0.78)); }
+.person.is-paid-custom { border-color: var(--secondary); background: linear-gradient(90deg, rgba(0, 119, 255, 0.12), rgba(8, 16, 20, 0.78)); }
+.person.is-risk { border-color: var(--danger); animation: pulse-red 2s infinite; }
+.person.is-new { border-color: var(--info); background: linear-gradient(90deg, rgba(0, 180, 255, 0.08), rgba(8, 16, 20, 0.78)); }
+
+.person-name { flex: 1; min-width: 110px; }
+.person-name strong { font-size: 16px; display: block; letter-spacing: 0.5px; }
+.person-name small { display: block; font-size: 11px; margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; }
+
+.risk-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.risk-badge.high { background: rgba(255, 42, 109, 0.2); color: var(--danger); border: 1px solid var(--danger); }
+.risk-badge.med { background: rgba(255, 215, 0, 0.2); color: var(--warning); border: 1px solid var(--warning); }
+.risk-badge.ok { background: rgba(0, 255, 157, 0.1); color: var(--success); border: 1px solid var(--success); }
+.risk-badge.new { background: rgba(0, 180, 255, 0.15); color: var(--info); border: 1px solid var(--info); animation: pulse-info 2.5s infinite; }
+
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+.status-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 11px;
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+  min-width: 80px;
+  text-align: center;
+}
+
+.status-btn.paid-daily { background: rgba(0, 255, 157, 0.1); color: var(--success); border: 1px solid var(--success); }
+.status-btn.paid-daily:hover { background: var(--success); color: var(--bg-dark); box-shadow: 0 0 15px var(--success-glow); }
+
+.status-btn.paid-6days { background: rgba(0, 243, 255, 0.1); color: var(--primary); border: 1px solid var(--primary); }
+.status-btn.paid-6days:hover { background: var(--primary); color: #001318; box-shadow: 0 0 15px var(--primary-glow); }
+
+.status-btn.paid-weekly { background: rgba(255, 215, 0, 0.1); color: var(--warning); border: 1px solid var(--warning); }
+.status-btn.paid-weekly:hover { background: var(--warning); color: var(--bg-dark); box-shadow: 0 0 15px var(--warning-glow); }
+
+.status-btn.paid-custom { background: rgba(0, 119, 255, 0.12); color: var(--secondary); border: 1px solid var(--secondary); }
+.status-btn.paid-custom:hover { background: var(--secondary); color: white; box-shadow: 0 0 15px var(--secondary-glow); }
+
+.status-btn.unpaid { background: rgba(255, 42, 109, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+.status-btn.unpaid:hover { background: var(--danger); color: white; box-shadow: 0 0 15px var(--danger-glow); }
+
+.status-btn.adv { background: rgba(0, 243, 255, 0.06); color: var(--primary); border: 1px dashed var(--primary); flex: 0 1 auto; min-width: 70px; }
+.status-btn.adv:hover { background: rgba(0, 243, 255, 0.18); box-shadow: 0 0 12px var(--primary-glow); }
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  background: rgba(10, 20, 24, 0.8);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 16px;
+  flex: 0 0 40px;
+}
+
+.icon-btn.edit:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 10px var(--primary-glow); }
+.icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); box-shadow: 0 0 10px var(--danger-glow); }
+
+.empty {
+  padding: 30px 10px;
+  text-align: center;
+  color: var(--text-muted);
+  border: 1px dashed rgba(0, 243, 255, 0.3);
+  border-radius: 12px;
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.group-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin: 28px 0 14px;
+  padding: 6px 16px;
+  display: inline-block;
+  border-bottom: 2px solid var(--primary);
+  color: var(--primary);
+  text-shadow: 0 0 10px var(--primary-glow);
+  animation: text-shift 4s infinite alternate;
+  position: relative;
+  font-weight: 700;
+}
+
+.history { padding: 18px; border-bottom: 1px solid rgba(0, 243, 255, 0.15); transition: var(--transition); border-radius: 10px; margin-bottom: 8px; }
+.history:hover { background: rgba(0, 243, 255, 0.05); }
+.history:last-child { border-bottom: 0; }
+.history h3 { margin: 0 0 10px; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.history-total { color: var(--success); font-weight: 700; font-size: 18px; margin: 10px 0; text-shadow: 0 0 10px var(--success-glow); }
+.history p { margin: 6px 0; font-size: 14px; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; }
+
+.modal {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(2, 6, 8, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.modal:not(.hidden) { opacity: 1; pointer-events: all; }
+.modal-content {
+  background: rgba(8, 16, 20, 0.95);
+  border: 1px solid var(--primary);
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 0 40px var(--primary-glow);
+  transform: scale(0.9);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal:not(.hidden) .modal-content { transform: scale(1); }
+.modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+.modal-actions button { flex: 1; padding: 14px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: var(--transition); font-size: 13px; letter-spacing: 1px; }
+
+.payment-input-group { margin-bottom: 18px; }
+.payment-input-group label { display: block; font-size: 12px; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; }
+.payment-input-group input { margin: 0; font-size: 20px; font-weight: 700; text-align: center; padding: 16px; }
+.payment-input-group input:focus { border-color: var(--warning); box-shadow: 0 0 20px var(--warning-glow); }
+
+.quick-amounts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+
+.quick-btn {
+  padding: 12px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  background: rgba(10, 20, 24, 0.8);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+  line-height: 1.4;
+}
+.quick-btn small { display: block; font-size: 10px; opacity: 0.8; font-weight: 600; }
+.quick-btn:hover { transform: translateY(-2px); }
+.quick-btn.q6k { border-color: var(--primary); color: var(--primary); }
+.quick-btn.q6k:hover { background: rgba(0, 243, 255, 0.1); box-shadow: 0 0 15px var(--primary-glow); }
+.quick-btn.q8k { border-color: var(--secondary); color: var(--secondary); }
+.quick-btn.q8k:hover { background: rgba(0, 119, 255, 0.12); box-shadow: 0 0 15px var(--secondary-glow); }
+.quick-btn.q10k { border-color: var(--warning); color: var(--warning); }
+.quick-btn.q10k:hover { background: rgba(255, 215, 0, 0.1); box-shadow: 0 0 15px var(--warning-glow); }
+
+.payment-summary {
+  background: rgba(0, 180, 255, 0.08);
+  border-left: 3px solid var(--info);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--info);
+  display: none;
+}
+.payment-summary.visible { display: block; }
+
+.current-payment-info {
+  background: rgba(255, 215, 0, 0.08);
+  border-left: 3px solid var(--warning);
+  border-radius: 6px;
+  padding: 12px;
+  margin-bottom: 20px;
+  font-size: 12px;
+  color: var(--warning);
+  display: none;
+}
+.current-payment-info.visible { display: block; }
+
+.new-payment-hint {
+  background: rgba(0, 255, 157, 0.06);
+  border-left: 3px solid var(--success);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  font-size: 11px;
+  color: var(--success);
+  letter-spacing: 0.5px;
+}
+
+.days-remaining-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  margin-top: 4px;
+}
+.days-remaining-badge.active { background: rgba(0, 255, 157, 0.15); color: var(--success); border: 1px solid var(--success); }
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(8, 16, 20, 0.95);
+  color: white;
+  padding: 14px 28px;
+  border-radius: 50px;
+  border: 1px solid var(--primary);
+  box-shadow: 0 0 25px var(--primary-glow);
+  z-index: 9999;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(10px);
+  font-size: 13px;
+  max-width: 90%;
+  text-align: center;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast-success { border-color: var(--success); box-shadow: 0 0 25px var(--success-glow); color: var(--success); }
+.toast-error { border-color: var(--danger); box-shadow: 0 0 25px var(--danger-glow); color: var(--danger); }
+.toast-info { border-color: var(--primary); box-shadow: 0 0 25px var(--primary-glow); color: var(--primary); }
+
+.hidden { display: none !important; }
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-muted);
+  font-size: 11px;
+  letter-spacing: 3px;
+  border-top: 1px solid rgba(0, 243, 255, 0.15);
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .container { padding: 14px; }
+  .panel { padding: 20px 16px; }
+  .stats { gap: 8px; }
+  .stat { padding: 14px 6px; }
+  .stat strong { font-size: 24px; }
+  .stat span { font-size: 10px; }
+  .person { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .actions { width: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+  .status-btn { flex: 1 1 40%; font-size: 12px; padding: 12px 8px; min-width: 0; }
+  .status-btn.adv { flex: 1 1 30%; }
+  .icon-btn { flex: 1 1 40px; height: 44px; }
+  .date-panel { display: block; }
+  .date-panel input { max-width: 100%; margin-top: 10px; }
+  .money strong { font-size: 32px; }
+  .modal-content { padding: 24px 20px; }
+  .payment-input-group input { font-size: 18px; padding: 14px; }
+  .chip { font-size: 11px; padding: 7px 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="family-line">FAMILIA:</div>
+  <div class="logo">⚔️ ÁNGELES <span>CAÍDOS</span> ☠️🪽</div>
+  <div class="header-chips">
+    <span class="chip">🌎 LATAM: 1</span>
+    <span class="chip">👑 LÍDER: Sr_Dahmer</span>
+  </div>
+</header>
+
+<div class="connection" id="connection">● CONECTANDO CON FIREBASE...</div>
+
+<nav>
+  <button class="active" data-section="dashboard">🏠 INICIO</button>
+  <button data-section="members">👥 INTEGRANTES</button>
+  <button data-section="history">📊 HISTORIAL</button>
+</nav>
+
+<main class="container">
+
+<section id="dashboard">
+  <div class="panel">
+    <div class="panel-corner-label">CONTROL</div>
+    <div class="date-panel">
+      <div>
+        <h2 class="neon-text">📅 CONTROL DIARIO</h2>
+        <div class="text-muted" id="dateLabel" style="font-size:13px; letter-spacing:1px;">Cargando fecha...</div>
+      </div>
+      <input type="date" id="date">
+    </div>
+    <div style="margin-top:20px; text-align:center; padding: 18px; background: rgba(0, 243, 255, 0.05); border-radius: 12px; border: 1px solid rgba(0, 243, 255, 0.2);">
+      <span class="text-muted" style="font-size: 11px; letter-spacing: 3px; font-weight:600;">CUOTA BASE POR DÍA</span>
+      <div class="neon-text" style="font-size:34px; font-weight:800; margin-top: 8px;">1.000 R$</div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-corner-label">RESUMEN</div>
+    <h2 class="neon-text">RESUMEN DEL DÍA</h2>
+    <div class="stats">
+      <div class="stat"><span>INTEGRANTES</span><strong id="count">0</strong></div>
+      <div class="stat"><span>PAGARON</span><strong id="paidCount" class="text-success">0</strong></div>
+      <div class="stat"><span>PENDIENTES</span><strong id="pendingCount" class="text-danger">0</strong></div>
+    </div>
+    <div class="money">
+      <span>RECAUDACIÓN DEL DÍA</span>
+      <strong id="total">0 R$</strong>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-corner-label">LISTA</div>
+    <div class="section-heading">
+      <h2 class="neon-text">LISTA DE PAGOS</h2>
+      <span class="text-muted" id="listCount" style="font-size:12px; letter-spacing:1px;">0 personas</span>
+    </div>
+    <div id="dashboardMembers"><div class="empty">Cargando integrantes...</div></div>
+  </div>
+</section>
+
+<section id="members" class="hidden">
+  <div class="panel">
+    <div class="panel-corner-label">NUEVO</div>
+    <h2 class="neon-text">+ AGREGAR INTEGRANTE</h2>
+    <input id="newName" placeholder="Nombre completo del integrante" maxlength="40">
+    <input id="newPhone" placeholder="📞 Número de teléfono (opcional)" maxlength="20" type="tel">
+    <button class="primary full" id="addBtn" style="margin-top:10px;">AGREGAR INTEGRANTE</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-corner-label">ADMIN</div>
+    <h2 class="neon-text">ADMINISTRACIÓN DE INTEGRANTES</h2>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 15px; flex-wrap:wrap; gap:10px;">
+      <div class="text-muted" style="font-size: 13px; letter-spacing: 1px;">
+        TOTAL EN LA BANDA: <strong class="neon-text" id="totalBandMembers" style="font-size:16px;">0</strong> INTEGRANTES
+      </div>
+    </div>
+    <input type="text" id="searchMembers" placeholder="🔍 Buscar por nombre o teléfono..." style="margin-bottom: 15px;">
+    <div id="allMembers"></div>
+  </div>
+</section>
+
+<section id="history" class="hidden">
+  <div class="panel">
+    <div class="panel-corner-label">REGISTROS</div>
+    <h2 class="neon-text">📊 HISTORIAL DE PAGOS</h2>
+    <p class="text-muted" style="margin-top:-10px; margin-bottom:20px; font-size:13px;">Todos los pagos registrados, organizados cronológicamente.</p>
+    <div id="historyList"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  ⚔️ ÁNGELES CAÍDOS ☠️🪽 · LATAM 1 · PANEL OFICIAL<br>
+  <span style="font-size:10px; opacity:0.6;">SISTEMA DE CONTROL DE CUOTAS</span>
+</footer>
+
+<!-- MODAL DE PAGO ADELANTADO / PERSONALIZADO -->
+<div id="paymentModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 class="neon-text" style="margin-top:0; font-size:20px;" id="paymentModalTitle">PAGO ADELANTADO</h3>
+    <p id="paymentModalName" class="text-muted" style="margin-bottom: 15px; font-size: 14px;"></p>
+    
+    <div class="current-payment-info" id="currentPaymentInfo">
+      💡 <strong>PAGO ACTUAL:</strong> <span id="currentPaymentText"></span>
+    </div>
+
+    <div class="new-payment-hint" id="newPaymentHint">
+      💡 El pago diario de 1.000 R$ se marca al instante con el botón ROJO. Acá registrás adelantos o montos especiales.
+    </div>
+
+    <div class="payment-input-group">
+      <label>💰 MONTO DEL PAGO (R$)</label>
+      <input type="number" id="paymentAmountInput" placeholder="Ej: 8000" min="100" step="100" inputmode="numeric">
+    </div>
+
+    <div class="payment-input-group">
+      <label>📅 DÍAS DE COBERTURA (AUTO)</label>
+      <input type="number" id="paymentCoverageInput" placeholder="Ej: 8" min="1" max="365" inputmode="numeric">
+    </div>
+
+    <div class="payment-summary" id="paymentSummary"></div>
+
+    <div style="margin-bottom: 8px; font-size: 11px; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase;">
+      ⚡ ACCESOS RÁPIDOS
+    </div>
+    <div class="quick-amounts">
+      <button class="quick-btn q6k" id="quick6k">6.000<small>6 días</small></button>
+      <button class="quick-btn q8k" id="quick8k">8.000<small>8 días</small></button>
+      <button class="quick-btn q10k" id="quick10k">10.000<small>7 días · SEMANAL</small></button>
+    </div>
+
+    <div class="modal-actions">
+      <button class="secondary" id="cancelPaymentBtn">CANCELAR</button>
+      <button class="danger" id="deletePaymentBtn" style="display:none;">🗑 ELIMINAR</button>
+    </div>
+    <button class="primary full" id="savePaymentBtn" style="margin-top: 12px; padding: 16px; font-size: 15px; letter-spacing: 1px;">
+      💾 GUARDAR EN BASE DE DATOS
+    </button>
+  </div>
+</div>
+
+<!-- MODAL DE EDICIÓN -->
+<div id="editModal" class="modal hidden">
+  <div class="modal-content">
+    <h3 class="neon-text" style="margin-top:0; font-size:20px;">EDITAR INTEGRANTE</h3>
+    <input type="text" id="editNameInput" placeholder="Nombre completo" maxlength="40" style="margin-top:15px;">
+    <input type="tel" id="editPhoneInput" placeholder="📞 Número de teléfono" maxlength="20" style="margin-top:10px;">
+    <div class="modal-actions">
+      <button class="secondary" id="cancelEdit">CANCELAR</button>
+      <button class="primary" id="confirmEdit">GUARDAR</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DE ELIMINACIÓN -->
+<div id="deleteModal" class="modal hidden">
+  <div class="modal-content" style="border-color: var(--danger); box-shadow: 0 0 40px var(--danger-glow);">
+    <h3 class="text-danger" style="margin-top:0; font-size:20px;">⚠️ ELIMINAR INTEGRANTE</h3>
+    <p class="text-muted" style="margin: 15px 0; font-size:14px; line-height:1.5;">
+      ¿Estás seguro de eliminar a <strong id="deleteMemberName" style="color:white;"></strong> y todo su historial de pagos? Esta acción no se puede deshacer.
+    </p>
+    <div class="modal-actions">
+      <button class="secondary" id="cancelDelete">CANCELAR</button>
+      <button class="danger" id="confirmDelete">ELIMINAR</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getFirestore, collection, doc, setDoc, updateDoc, deleteDoc,
+  onSnapshot, serverTimestamp, writeBatch
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAJ6vYuvVHDcOwKdqm-QI7-_j9mj8LwqlA",
+  authDomain: "mansion-6a91c.firebaseapp.com",
+  projectId: "mansion-6a91c",
+  storageBucket: "mansion-6a91c.firebasestorage.app",
+  messagingSenderId: "207153966242",
+  appId: "1:207153966242:web:5d59e26cbd854d899d3bfb",
+  measurementId: "G-Q2BX86Y8VQ"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const membersRef = collection(db, "members");
+const paymentsRef = collection(db, "payments");
+
+const $ = id => document.getElementById(id);
+
+let members = [];
+let payments = [];
+let membersLoaded = false;
+let paymentsLoaded = false;
+let editingMemberId = null;
+let deletingMemberId = null;
+let currentPaymentMemberId = null;
+let currentPaymentId = null;
+let isEditingPayment = false;
+
+const GRACE_PERIOD_DAYS = 14;
+const BASE_RATE = 1000;
+
+function showToast(message, type = 'info') {
+  const toast = document.createElement('div');
+  toast.className = `toast toast-${type}`;
+  toast.textContent = message;
+  document.body.appendChild(toast);
+  requestAnimationFrame(() => { toast.classList.add('show'); });
+  setTimeout(() => {
+    toast.classList.remove('show');
+    setTimeout(() => toast.remove(), 400);
+  }, 3000);
+}
+
+function localDate() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function daysBetween(date1, date2) {
+  const d1 = new Date(date1);
+  const d2 = new Date(date2);
+  d1.setHours(0,0,0,0);
+  d2.setHours(0,0,0,0);
+  return Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));
+}
+
+function formatDateShort(dateStr) {
+  const p = dateStr.split("-");
+  return `${p[2]}/${p[1]}`;
+}
+
+$("date").value = localDate();
+
+function updateDateLabel() {
+  const date = $("date").value;
+  if (!date) return;
+  const parts = date.split("-");
+  $("dateLabel").textContent = `Fecha: ${parts[2]}/${parts[1]}/${parts[0]}`;
+}
+updateDateLabel();
+
+$("date").addEventListener("change", () => { updateDateLabel(); render(); });
+
+function connectionStatus(text, color) {
+  $("connection").textContent = text;
+  $("connection").style.color = color;
+  $("connection").style.animation = (color.includes("ff2a6d") || color.includes("danger")) ? "pulse-red 1.5s infinite" : "none";
+}
+
+function checkConnection() {
+  if (membersLoaded && paymentsLoaded) {
+    connectionStatus("● BASE DE DATOS CONECTADA", "var(--success)");
+  }
+}
+
+function showError(error) {
+  console.error(error);
+  connectionStatus("● ERROR DE CONEXIÓN", "var(--danger)");
+  const msg = String(error.message || error);
+  if (msg.includes("permission-denied") || msg.includes("Missing or insufficient permissions")) {
+    showToast("⛔ Permisos bloqueados: publicá las Reglas en Firebase Console", "error");
+  } else if (msg.includes("unavailable") || msg.includes("Failed to get") || msg.includes("offline")) {
+    showToast("📡 Sin conexión a internet", "error");
+  } else {
+    showToast("Error de Firebase: " + msg, "error");
+  }
+}
+
+onSnapshot(membersRef, snapshot => {
+  members = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+  membersLoaded = true;
+  checkConnection();
+  render();
+}, showError);
+
+onSnapshot(paymentsRef, snapshot => {
+  payments = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+  paymentsLoaded = true;
+  checkConnection();
+  render();
+}, showError);
+
+// ==========================================
+// COBERTURA DE PAGOS ADELANTADOS
+// ==========================================
+function getActivePayment(memberId, date) {
+  const memberPayments = payments.filter(p => p.memberId === memberId && p.paid === true);
+  
+  for (const payment of memberPayments) {
+    const paymentDate = new Date(payment.date);
+    paymentDate.setHours(0,0,0,0);
+    
+    const checkDate = new Date(date);
+    checkDate.setHours(0,0,0,0);
+    
+    const coverageDays = payment.coverageDays || 1;
+    const endDate = new Date(paymentDate);
+    endDate.setDate(endDate.getDate() + coverageDays - 1);
+    
+    if (checkDate >= paymentDate && checkDate <= endDate) {
+      const daysLeft = daysBetween(checkDate, endDate) + 1;
+      return { payment, daysLeft };
+    }
+  }
+  return null;
+}
+
+function getLastPayment(memberId) {
+  const memberPayments = payments
+    .filter(p => p.memberId === memberId && p.paid === true)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  return memberPayments.length > 0 ? memberPayments[0] : null;
+}
+
+function autoCoverage(amount) {
+  if (amount === 10000) return 7;
+  return Math.max(1, Math.round(amount / BASE_RATE));
+}
+
+// ==========================================
+// ESTADO / RIESGO
+// ==========================================
+function getMemberStatus(memberId, referenceDate) {
+  const member = members.find(m => m.id === memberId);
+  if (!member) return { label: "Sin datos", sub: "", class: "high" };
+
+  const activePayment = getActivePayment(memberId, referenceDate);
+  if (activePayment) {
+    return { 
+      label: "✅ Al día", 
+      sub: `Le quedan ${activePayment.daysLeft} día(s)`, 
+      class: "ok",
+      type: activePayment.payment.type || 'custom',
+      daysLeft: activePayment.daysLeft
+    };
+  }
+
+  let daysSinceRegistration = 0;
+  if (member.createdAt) {
+    const createdDate = member.createdAt.toDate ? member.createdAt.toDate() : new Date(member.createdAt);
+    daysSinceRegistration = daysBetween(createdDate, referenceDate);
+  }
+
+  const lastPayment = getLastPayment(memberId);
+  
+  if (!lastPayment) {
+    if (daysSinceRegistration < GRACE_PERIOD_DAYS) {
+      const daysLeft = GRACE_PERIOD_DAYS - daysSinceRegistration;
+      return { label: "🆕 NUEVO", sub: `Gracia: ${daysLeft} días`, class: "new" };
+    }
+    return { label: "🚨 Vulnerable", sub: "Posible expulsión", class: "high" };
+  }
+
+  const daysSince = daysBetween(lastPayment.date, referenceDate);
+  const coverage = lastPayment.coverageDays || 1;
+  const daysLate = daysSince - coverage + 1;
+
+  if (daysLate <= 2) {
+    return { label: "⚠️ Inestable", sub: "Dar aviso", class: "med" };
+  }
+  return { label: "🚨 Vulnerable", sub: "Posible expulsión", class: "high" };
+}
+
+// ==========================================
+// PAGO DIARIO INSTANTÁNEO (BOTÓN ROJO / VERDE)
+// ==========================================
+async function registerDailyPayment(memberId) {
+  const date = $("date").value;
+  if (!date) { showToast("Seleccioná una fecha primero.", "error"); return; }
+  
+  const id = date + "_" + memberId;
+  
+  try {
+    await setDoc(doc(db, "payments", id), {
+      memberId,
+      date,
+      paid: true,
+      amount: 1000,
+      coverageDays: 1,
+      type: 'diario',
+      updatedAt: serverTimestamp()
+    });
+    showToast("✓ Pago diario de 1.000 R$ registrado", "success");
+  } catch (error) { showError(error); }
+}
+
+async function revertDailyPayment(memberId) {
+  const date = $("date").value;
+  const id = date + "_" + memberId;
+  
+  try {
+    await deleteDoc(doc(db, "payments", id));
+    showToast("Pago diario revertido", "info");
+  } catch (error) { showError(error); }
+}
+
+// ==========================================
+// MODAL DE PAGO ADELANTADO
+// ==========================================
+function openPaymentModal(memberId) {
+  const member = members.find(m => m.id === memberId);
+  if (!member) return;
+  
+  const date = $("date").value;
+  if (!date) { showToast("Seleccioná una fecha primero.", "error"); return; }
+  
+  currentPaymentMemberId = memberId;
+  const activePayment = getActivePayment(memberId, date);
+  
+  if (activePayment) {
+    isEditingPayment = true;
+    currentPaymentId = activePayment.payment.date + "_" + memberId;
+    
+    $("paymentModalTitle").textContent = "EDITAR PAGO";
+    $("paymentAmountInput").value = activePayment.payment.amount || 1000;
+    $("paymentCoverageInput").value = activePayment.payment.coverageDays || 1;
+    $("deletePaymentBtn").style.display = "block";
+    $("newPaymentHint").style.display = "none";
+    
+    const amountText = (activePayment.payment.amount || 1000).toLocaleString("es-AR");
+    $("currentPaymentText").textContent = `${amountText} R$ - ${activePayment.payment.coverageDays || 1} días de cobertura`;
+    $("currentPaymentInfo").classList.add("visible");
+  } else {
+    isEditingPayment = false;
+    currentPaymentId = date + "_" + memberId;
+    
+    $("paymentModalTitle").textContent = "PAGO ADELANTADO";
+    $("paymentAmountInput").value = "";
+    $("paymentCoverageInput").value = "";
+    $("deletePaymentBtn").style.display = "none";
+    $("currentPaymentInfo").classList.remove("visible");
+    $("newPaymentHint").style.display = "block";
+  }
+  
+  updatePaymentSummary();
+  $("paymentModalName").textContent = `Para: ${member.name}`;
+  $("paymentModal").classList.remove("hidden");
+  
+  setTimeout(() => $("paymentAmountInput").focus(), 100);
+}
+
+function closePaymentModal() {
+  $("paymentModal").classList.add("hidden");
+  currentPaymentMemberId = null;
+  currentPaymentId = null;
+  isEditingPayment = false;
+}
+
+function fillPayment(amount, coverage) {
+  $("paymentAmountInput").value = amount;
+  $("paymentCoverageInput").value = coverage;
+  updatePaymentSummary();
+}
+
+function updatePaymentSummary() {
+  const amount = parseFloat($("paymentAmountInput").value) || 0;
+  const coverage = parseInt($("paymentCoverageInput").value) || 0;
+  const summary = $("paymentSummary");
+  
+  if (amount > 0 && coverage > 0) {
+    let startDateStr;
+    if (isEditingPayment && currentPaymentId) {
+      startDateStr = currentPaymentId.split("_")[0];
+    } else {
+      startDateStr = $("date").value;
+    }
+    
+    const end = new Date(startDateStr);
+    end.setDate(end.getDate() + coverage - 1);
+    const endStr = end.toISOString().slice(0, 10);
+    
+    summary.textContent = `💰 ${amount.toLocaleString("es-AR")} R$ · cubre ${coverage} día(s) · hasta el ${formatDateShort(endStr)}`;
+    summary.classList.add("visible");
+  } else {
+    summary.classList.remove("visible");
+  }
+}
+
+async function savePayment() {
+  if (!currentPaymentMemberId || !currentPaymentId) {
+    showToast("Error: No se pudo identificar el pago.", "error");
+    return;
+  }
+  
+  const amount = parseFloat($("paymentAmountInput").value);
+  const coverageDays = parseInt($("paymentCoverageInput").value);
+  
+  if (!amount || amount <= 0) { showToast("Ingresá un monto válido.", "error"); return; }
+  if (!coverageDays || coverageDays <= 0) { showToast("Ingresá días de cobertura válidos.", "error"); return; }
+  if (coverageDays > 365) { showToast("La cobertura máxima es 365 días.", "error"); return; }
+
+  const type = amount === 1000 ? 'diario' : (amount === 6000 ? '6dias' : (amount === 10000 ? 'semanal' : 'custom'));
+  
+  const paymentId = isEditingPayment ? currentPaymentId : $("date").value + "_" + currentPaymentMemberId;
+  const paymentDate = isEditingPayment ? currentPaymentId.split("_")[0] : $("date").value;
+
+  try {
+    await setDoc(doc(db, "payments", paymentId), {
+      memberId: currentPaymentMemberId,
+      date: paymentDate,
+      paid: true,
+      amount,
+      coverageDays,
+      type,
+      updatedAt: serverTimestamp()
+    });
+    
+    const actionText = isEditingPayment ? 'actualizado' : 'registrado';
+    showToast(`Pago de ${amount.toLocaleString("es-AR")} R$ (${coverageDays} días) ${actionText}`, "success");
+    closePaymentModal();
+  } catch (error) { showError(error); }
+}
+
+async function deleteCurrentPayment() {
+  if (!currentPaymentId) { showToast("No hay pago para eliminar.", "error"); return; }
+  if (!confirm("¿Eliminar completamente este pago de la base de datos?")) return;
+  
+  try {
+    await deleteDoc(doc(db, "payments", currentPaymentId));
+    showToast("Pago eliminado de la base de datos", "info");
+    closePaymentModal();
+  } catch (error) { showError(error); }
+}
+
+$("cancelPaymentBtn").addEventListener("click", closePaymentModal);
+$("deletePaymentBtn").addEventListener("click", deleteCurrentPayment);
+$("savePaymentBtn").addEventListener("click", savePayment);
+$("quick6k").addEventListener("click", () => fillPayment(6000, 6));
+$("quick8k").addEventListener("click", () => fillPayment(8000, 8));
+$("quick10k").addEventListener("click", () => fillPayment(10000, 7));
+
+$("paymentAmountInput").addEventListener("input", () => {
+  const amount = parseFloat($("paymentAmountInput").value) || 0;
+  if (amount > 0) {
+    $("paymentCoverageInput").value = autoCoverage(amount);
+  }
+  updatePaymentSummary();
+});
+
+$("paymentCoverageInput").addEventListener("input", updatePaymentSummary);
+
+// ==========================================
+// GESTIÓN DE INTEGRANTES
+// ==========================================
+$("addBtn").onclick = async () => {
+  const name = $("newName").value.trim();
+  const phone = $("newPhone").value.trim();
+  if (!name) { showToast("Ingresá un nombre válido.", "error"); return; }
+  if (members.some(m => m.name.toLowerCase() === name.toLowerCase())) {
+    showToast("Ese integrante ya existe.", "error"); return;
+  }
+
+  try {
+    await setDoc(doc(membersRef), { name, phone: phone || "", createdAt: serverTimestamp() });
+    $("newName").value = "";
+    $("newPhone").value = "";
+    showToast("Integrante agregado correctamente", "success");
+  } catch (error) { showError(error); }
+};
+
+$("newName").addEventListener("keydown", e => { if (e.key === "Enter") $("addBtn").click(); });
+$("newPhone").addEventListener("keydown", e => { if (e.key === "Enter") $("addBtn").click(); });
+
+function openEditModal(id) {
+  const member = members.find(m => m.id === id);
+  if (!member) return;
+  editingMemberId = id;
+  $("editNameInput").value = member.name;
+  $("editPhoneInput").value = member.phone || "";
+  $("editModal").classList.remove("hidden");
+  setTimeout(() => $("editNameInput").focus(), 100);
+}
+
+$("cancelEdit").onclick = () => { $("editModal").classList.add("hidden"); editingMemberId = null; };
+
+$("confirmEdit").onclick = async () => {
+  if (!editingMemberId) return;
+  const newName = $("editNameInput").value.trim();
+  const newPhone = $("editPhoneInput").value.trim();
+  if (!newName) { showToast("El nombre no puede estar vacío.", "error"); return; }
+  if (members.some(m => m.id !== editingMemberId && m.name.toLowerCase() === newName.toLowerCase())) {
+    showToast("Ya existe un integrante con ese nombre.", "error"); return;
+  }
+  try {
+    await updateDoc(doc(db, "members", editingMemberId), { name: newName, phone: newPhone });
+    showToast("Datos actualizados correctamente", "success");
+    $("editModal").classList.add("hidden");
+    editingMemberId = null;
+  } catch (error) { showError(error); }
+};
+
+$("editNameInput").addEventListener("keydown", e => { if (e.key === "Enter") $("confirmEdit").click(); });
+$("editPhoneInput").addEventListener("keydown", e => { if (e.key === "Enter") $("confirmEdit").click(); });
+
+function openDeleteModal(id) {
+  const member = members.find(m => m.id === id);
+  if (!member) return;
+  deletingMemberId = id;
+  $("deleteMemberName").textContent = member.name;
+  $("deleteModal").classList.remove("hidden");
+}
+
+$("cancelDelete").onclick = () => { $("deleteModal").classList.add("hidden"); deletingMemberId = null; };
+
+$("confirmDelete").onclick = async () => {
+  if (!deletingMemberId) return;
+  const memberId = deletingMemberId;
+  try {
+    const related = payments.filter(p => p.memberId === memberId);
+    const operations = [
+      ...related.map(p => ({ type: "delete", id: p.id })),
+      { type: "deleteMember", id: memberId }
+    ];
+    for (let i = 0; i < operations.length; i += 450) {
+      const batch = writeBatch(db);
+      operations.slice(i, i + 450).forEach(op => {
+        if (op.type === "delete") batch.delete(doc(db, "payments", op.id));
+        else batch.delete(doc(db, "members", op.id));
+      });
+      await batch.commit();
+    }
+    showToast("Integrante y su historial eliminados", "success");
+    $("deleteModal").classList.add("hidden");
+    deletingMemberId = null;
+  } catch (error) { showError(error); }
+};
+
+// ==========================================
+// RENDERIZADO
+// ==========================================
+function getPaymentTypeClass(payment) {
+  if (!payment) return 'unpaid';
+  const type = payment.type || 'custom';
+  if (type === 'diario') return 'paid-daily';
+  if (type === '6dias') return 'paid-6days';
+  if (type === 'semanal') return 'paid-weekly';
+  return 'paid-custom';
+}
+
+function memberElement(member, date) {
+  const status = getMemberStatus(member.id, date);
+  const activePayment = getActivePayment(member.id, date);
+  
+  const row = document.createElement("div");
+  
+  if (activePayment) {
+    row.className = `person is-${getPaymentTypeClass(activePayment.payment)}`;
+  } else if (status.class === "high") {
+    row.className = "person is-risk";
+  } else if (status.class === "new") {
+    row.className = "person is-new";
+  } else {
+    row.className = "person";
+  }
+  
+  const info = document.createElement("div");
+  info.className = "person-name";
+  
+  const name = document.createElement("strong");
+  name.textContent = member.name;
+  
+  const state = document.createElement("small");
+  if (activePayment) {
+    state.className = "text-success";
+    state.textContent = "✓ PAGO ACTIVO";
+  } else if (status.class === "new") {
+    state.className = "text-info";
+    state.textContent = "🆕 PERÍODO DE GRACIA";
+  } else {
+    state.className = "text-danger";
+    state.textContent = "● DEBE LA CUOTA";
+  }
+  
+  const phoneDisplay = document.createElement("small");
+  phoneDisplay.style.color = "var(--text-muted)";
+  phoneDisplay.style.marginTop = "3px";
+  phoneDisplay.style.display = "flex";
+  phoneDisplay.style.alignItems = "center";
+  phoneDisplay.style.gap = "5px";
+  phoneDisplay.textContent = member.phone ? member.phone : "Sin teléfono registrado";
+
+  if (activePayment && activePayment.daysLeft > 0) {
+    const daysBadge = document.createElement("div");
+    daysBadge.className = "days-remaining-badge active";
+    daysBadge.innerHTML = `⏳ Le quedan <strong>${activePayment.daysLeft}</strong> día(s)`;
+    info.append(name, state, phoneDisplay, daysBadge);
+  } else {
+    const riskBadge = document.createElement("div");
+    riskBadge.className = `risk-badge ${status.class}`;
+    riskBadge.textContent = `${status.label} ${status.sub}`;
+    info.append(name, state, phoneDisplay, riskBadge);
+  }
+  
+  const actions = document.createElement("div");
+  actions.className = "actions";
+  
+  const mainBtn = document.createElement("button");
+  
+  if (!activePayment) {
+    mainBtn.className = "status-btn unpaid";
+    mainBtn.textContent = "NO PAGÓ";
+    mainBtn.title = "1 tap = registra pago diario de 1.000 R$";
+    mainBtn.onclick = () => registerDailyPayment(member.id);
+  } else {
+    const p = activePayment.payment;
+    const isDaily = (p.amount === 1000 && (p.coverageDays || 1) === 1 && p.date === date);
+    
+    if (isDaily) {
+      mainBtn.className = "status-btn paid-daily";
+      mainBtn.textContent = "✓ PAGÓ";
+      mainBtn.title = "1 tap = revierte el pago de hoy";
+      mainBtn.onclick = () => revertDailyPayment(member.id);
+    } else {
+      mainBtn.className = `status-btn ${getPaymentTypeClass(p)}`;
+      mainBtn.textContent = `✓ ${(p.amount || 1000).toLocaleString("es-AR")} R$ · ${activePayment.daysLeft}d`;
+      mainBtn.title = "Click para editar este pago adelantado";
+      mainBtn.onclick = () => openPaymentModal(member.id);
+    }
+  }
+  
+  const advBtn = document.createElement("button");
+  advBtn.className = "status-btn adv";
+  advBtn.textContent = "⏩ ADELANTO";
+  advBtn.title = "Pago adelantado / editar monto y días";
+  advBtn.onclick = () => openPaymentModal(member.id);
+  
+  const editButton = document.createElement("button");
+  editButton.className = "icon-btn edit";
+  editButton.innerHTML = "✎";
+  editButton.title = "Editar datos";
+  editButton.onclick = () => openEditModal(member.id);
+  
+  const deleteButton = document.createElement("button");
+  deleteButton.className = "icon-btn danger";
+  deleteButton.innerHTML = "🗑";
+  deleteButton.title = "Eliminar integrante";
+  deleteButton.onclick = () => openDeleteModal(member.id);
+  
+  actions.append(mainBtn, advBtn, editButton, deleteButton);
+  row.append(info, actions);
+  return row;
+}
+
+function sortedMembers(date) {
+  return [...members].sort((a, b) => {
+    const statusA = getMemberStatus(a.id, date);
+    const statusB = getMemberStatus(b.id, date);
+    
+    const priority = { high: 1, med: 2, ok: 3, new: 4 };
+    if (priority[statusA.class] !== priority[statusB.class]) {
+      return priority[statusA.class] - priority[statusB.class];
+    }
+    return a.name.localeCompare(b.name, "es");
+  });
+}
+
+function renderAllMembers(query = "") {
+  const all = $("allMembers");
+  all.innerHTML = "";
+  $("totalBandMembers").textContent = members.length;
+
+  const date = $("date").value;
+  const ordered = sortedMembers(date);
+  
+  const filtered = query 
+    ? ordered.filter(m => m.name.toLowerCase().includes(query) || (m.phone && m.phone.includes(query)))
+    : ordered;
+
+  if (!filtered.length) {
+    all.innerHTML = `<div class="empty">${query ? 'No se encontraron resultados para "' + query + '"' : 'Agregá tu primer integrante arriba.'}</div>`;
+    return;
+  }
+
+  filtered.forEach(m => all.appendChild(memberElement(m, date)));
+}
+
+$("searchMembers").addEventListener("input", (e) => {
+  renderAllMembers(e.target.value.trim().toLowerCase());
+});
+
+function render() {
+  const date = $("date").value;
+  const dashboard = $("dashboardMembers");
+  dashboard.innerHTML = "";
+  
+  let paidCount = 0;
+  let totalAmount = 0;
+  
+  members.forEach(m => { 
+    const activePayment = getActivePayment(m.id, date);
+    if (activePayment) {
+      paidCount++;
+      if (activePayment.payment.date === date) {
+        totalAmount += activePayment.payment.amount || 1000;
+      }
+    }
+  });
+  
+  const pendingCount = members.length - paidCount;
+
+  $("count").textContent = members.length;
+  $("paidCount").textContent = paidCount;
+  $("pendingCount").textContent = pendingCount;
+  $("total").textContent = totalAmount.toLocaleString("es-AR") + " R$";
+  $("listCount").textContent = members.length + " integrantes";
+
+  const ordered = sortedMembers(date);
+  const pending = ordered.filter(m => !getActivePayment(m.id, date));
+  const paid = ordered.filter(m => getActivePayment(m.id, date));
+
+  if (!ordered.length) {
+    dashboard.innerHTML = '<div class="empty">Todavía no hay integrantes registrados.</div>';
+  } else {
+    if (pending.length) {
+      const label = document.createElement("div");
+      label.className = "group-label";
+      label.textContent = `● PENDIENTES (${pending.length})`;
+      dashboard.append(label);
+      pending.forEach(m => dashboard.appendChild(memberElement(m, date)));
+    }
+    if (paid.length) {
+      const label = document.createElement("div");
+      label.className = "group-label";
+      label.style.color = "var(--success)";
+      label.style.borderColor = "var(--success)";
+      label.style.textShadow = "0 0 10px var(--success-glow)";
+      label.textContent = `✓ PAGADOS (${paid.length})`;
+      dashboard.append(label);
+      paid.forEach(m => dashboard.appendChild(memberElement(m, date)));
+    }
+  }
+
+  renderAllMembers($("searchMembers") ? $("searchMembers").value.trim().toLowerCase() : "");
+  renderHistory();
+}
+
+function renderHistory() {
+  const container = $("historyList");
+  container.innerHTML = "";
+
+  const dates = [...new Set(payments.filter(p => p.paid === true).map(p => p.date))].sort().reverse();
+
+  if (!dates.length) {
+    container.innerHTML = '<div class="empty">Todavía no hay pagos registrados.</div>';
+    return;
+  }
+
+  dates.forEach(date => {
+    const dayPayments = payments.filter(p => p.date === date && p.paid === true);
+    const block = document.createElement("div");
+    block.className = "history";
+
+    const parts = date.split("-");
+    const title = document.createElement("h3");
+    title.className = "neon-text";
+    title.innerHTML = `📅 ${parts[2]}/${parts[1]}/${parts[0]}`;
+
+    const totalDay = dayPayments.reduce((sum, p) => sum + (p.amount || 1000), 0);
+    const total = document.createElement("div");
+    total.className = "history-total";
+    total.textContent = `${dayPayments.length} pagos · ${totalDay.toLocaleString("es-AR")} R$`;
+
+    block.append(title, total);
+
+    dayPayments.forEach(payment => {
+      const member = members.find(m => m.id === payment.memberId);
+      if (!member) return;
+      
+      const coverage = payment.coverageDays || 1;
+      const end = new Date(payment.date);
+      end.setDate(end.getDate() + coverage - 1);
+      const endStr = end.toISOString().slice(0, 10);
+      
+      const line = document.createElement("p");
+      const coverageLabel = coverage > 1 ? `(${coverage} días · hasta ${formatDateShort(endStr)})` : '';
+      line.innerHTML = `<span class="text-success">✓</span> ${member.name} ${coverageLabel} <span style="color:var(--text-muted);">${(payment.amount || 1000).toLocaleString("es-AR")} R$</span>`;
+      block.append(line);
+    });
+
+    container.append(block);
+  });
+}
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+    $(button.dataset.section).classList.remove("hidden");
+  };
+});
+</script>
+</body>
+</html>
