@@ -20,8 +20,10 @@
   --info-glow: rgba(0, 180, 255, 0.4);
   
   --bg-dark: #03090b;
-  --bg-panel: rgba(5, 11, 14, 0.93);
-  --bg-card: rgba(10, 20, 26, 0.85);
+  /* 🎚️ PERILLA DE TRANSPARENCIA DE PANELES: bajá el 0.72 para ver más el wallpaper */
+  --bg-panel: rgba(6, 13, 17, 0.72);
+  /* 🎚️ PERILLA DE TRANSPARENCIA DE FILAS: bajá el 0.55 para ver más el wallpaper */
+  --bg-card: rgba(10, 20, 26, 0.55);
   
   --text-main: #ffffff;
   --text-muted: #9ab0b8;
@@ -59,11 +61,9 @@
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-/* ==========================================================================
-   🖼️ WALLPAPER VISIBLE: capa oscura liviana (30-45%) para que se vea claro
-   Si querés MÁS visible: bajá los 0.30/0.45 de body::after
-   Si querés MENOS visible: subilos
-   ========================================================================== */
+/* Sin rebote elástico: el wallpaper no se mueve al estirar la página */
+html, body { overscroll-behavior-y: none; }
+
 body {
   margin: 0;
   color: var(--text-main);
@@ -73,22 +73,36 @@ body {
   background: var(--bg-dark);
 }
 
+/* ==========================================================================
+   🖼️ WALLPAPER FIJO Y ESTÁTICO
+   height: 100lvh = altura estable, no salta con la barra del navegador
+   ========================================================================== */
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   background-color: #05090b;
   background-image: var(--wallpaper, url('wallpaper.jpg'));
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   z-index: -2;
+  transform: translateZ(0);
 }
 
+/* Capa oscura liviana para legibilidad */
 body::after {
   content: "";
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
   background:
     radial-gradient(ellipse at top, rgba(0, 243, 255, 0.06), transparent 55%),
     linear-gradient(180deg, rgba(2, 6, 8, 0.30), rgba(2, 6, 8, 0.45));
@@ -99,11 +113,10 @@ body::after {
 button, input { font: inherit; }
 button { cursor: pointer; }
 
-/* HEADER semi-transparente: el wallpaper se asoma detrás */
 header {
   text-align: center;
   padding: 42px 20px 30px;
-  background: linear-gradient(180deg, rgba(3, 12, 15, 0.70), rgba(3, 10, 13, 0.30));
+  background: linear-gradient(180deg, rgba(3, 12, 15, 0.60), rgba(3, 10, 13, 0.25));
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border-bottom: 1px solid var(--primary);
@@ -161,7 +174,7 @@ header::after {
   padding: 8px 18px;
   border: 1px solid var(--primary);
   border-radius: 50px;
-  background: rgba(3, 10, 13, 0.75);
+  background: rgba(3, 10, 13, 0.65);
   color: var(--primary);
   font-size: 12px;
   letter-spacing: 2px;
@@ -176,7 +189,7 @@ header::after {
   padding: 8px;
   font-size: 11px;
   letter-spacing: 1.5px;
-  background: rgba(4, 10, 12, 0.88);
+  background: rgba(4, 10, 12, 0.80);
   border-bottom: 1px solid rgba(0, 243, 255, 0.2);
   font-weight: 600;
   text-shadow: 0 1px 4px rgba(0,0,0,0.8);
@@ -188,7 +201,7 @@ nav {
   flex-wrap: wrap;
   gap: 10px;
   padding: 16px;
-  background: rgba(4, 10, 13, 0.80);
+  background: rgba(4, 10, 13, 0.70);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(0, 243, 255, 0.25);
@@ -198,7 +211,7 @@ nav {
 }
 
 nav button {
-  background: rgba(10, 20, 24, 0.90);
+  background: rgba(10, 20, 24, 0.80);
   border: 1px solid rgba(0, 243, 255, 0.25);
   color: var(--text-muted);
   padding: 12px 20px;
@@ -220,17 +233,17 @@ nav button.active {
 
 .container { max-width: 900px; margin: auto; padding: 20px; }
 
-/* PANELES SÓLIDOS Y NÍTIDOS flotando sobre el wallpaper */
+/* PANELES DE VIDRIO: dejan pasar el wallpaper con blur elegante */
 .panel {
   position: relative;
   background: var(--bg-panel);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px) saturate(1.15);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
   border: 1px solid rgba(0, 243, 255, 0.30);
   border-radius: var(--border-radius);
   padding: 24px;
   margin-bottom: 20px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.60);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.50);
   overflow: hidden;
   transition: var(--transition);
 }
@@ -241,7 +254,7 @@ nav button.active {
   position: absolute;
   top: 0;
   right: 0;
-  background: rgba(3, 9, 11, 0.97);
+  background: rgba(3, 9, 11, 0.88);
   color: var(--primary);
   font-size: 10px;
   font-weight: 800;
@@ -270,7 +283,7 @@ input {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
-  background: rgba(3, 8, 10, 0.90);
+  background: rgba(3, 8, 10, 0.60);
   border: 1px solid rgba(0, 243, 255, 0.25);
   border-radius: 10px;
   color: white;
@@ -288,7 +301,7 @@ button:active { transform: scale(0.96); }
 .primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #001318; box-shadow: 0 4px 15px var(--primary-glow); }
 .primary:hover { box-shadow: 0 6px 25px var(--primary-glow); transform: translateY(-1px); }
 
-.secondary { background: rgba(20, 30, 36, 0.95); color: white; border: 1px solid rgba(0, 243, 255, 0.3); }
+.secondary { background: rgba(20, 30, 36, 0.90); color: white; border: 1px solid rgba(0, 243, 255, 0.3); }
 .secondary:hover { border-color: var(--primary); }
 
 .danger { background: rgba(255, 42, 109, 0.15); color: var(--danger); border: 1px solid var(--danger); }
@@ -299,7 +312,7 @@ button:active { transform: scale(0.96); }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
 .stat {
-  background: rgba(6, 14, 18, 0.88);
+  background: rgba(6, 14, 18, 0.55);
   border: 1px solid rgba(0, 243, 255, 0.2);
   border-radius: 14px;
   padding: 18px 8px;
@@ -346,16 +359,16 @@ button:active { transform: scale(0.96); }
 
 .person:hover { border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); transform: translateY(-2px); }
 
-.person.is-paid-daily { border-color: var(--success); background: linear-gradient(90deg, rgba(0, 255, 157, 0.12), var(--bg-card)); }
-.person.is-paid-6days { border-color: var(--primary); background: linear-gradient(90deg, rgba(0, 243, 255, 0.12), var(--bg-card)); }
-.person.is-paid-weekly { border-color: var(--warning); background: linear-gradient(90deg, rgba(255, 215, 0, 0.12), var(--bg-card)); }
-.person.is-paid-custom { border-color: var(--secondary); background: linear-gradient(90deg, rgba(0, 119, 255, 0.14), var(--bg-card)); }
+.person.is-paid-daily { border-color: var(--success); background: linear-gradient(90deg, rgba(0, 255, 157, 0.14), var(--bg-card)); }
+.person.is-paid-6days { border-color: var(--primary); background: linear-gradient(90deg, rgba(0, 243, 255, 0.14), var(--bg-card)); }
+.person.is-paid-weekly { border-color: var(--warning); background: linear-gradient(90deg, rgba(255, 215, 0, 0.14), var(--bg-card)); }
+.person.is-paid-custom { border-color: var(--secondary); background: linear-gradient(90deg, rgba(0, 119, 255, 0.16), var(--bg-card)); }
 .person.is-risk { border-color: var(--danger); animation: pulse-red 2s infinite; }
-.person.is-new { border-color: var(--info); background: linear-gradient(90deg, rgba(0, 180, 255, 0.10), var(--bg-card)); }
+.person.is-new { border-color: var(--info); background: linear-gradient(90deg, rgba(0, 180, 255, 0.12), var(--bg-card)); }
 
 .person-name { flex: 1; min-width: 110px; }
-.person-name strong { font-size: 16px; display: block; letter-spacing: 0.5px; }
-.person-name small { display: block; font-size: 11px; margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; }
+.person-name strong { font-size: 16px; display: block; letter-spacing: 0.5px; text-shadow: 0 1px 4px rgba(0,0,0,0.8); }
+.person-name small { display: block; font-size: 11px; margin-top: 4px; font-weight: 600; letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); }
 
 .risk-badge {
   display: inline-block;
@@ -368,10 +381,10 @@ button:active { transform: scale(0.96); }
   text-transform: uppercase;
 }
 
-.risk-badge.high { background: rgba(255, 42, 109, 0.2); color: var(--danger); border: 1px solid var(--danger); }
-.risk-badge.med { background: rgba(255, 215, 0, 0.2); color: var(--warning); border: 1px solid var(--warning); }
-.risk-badge.ok { background: rgba(0, 255, 157, 0.1); color: var(--success); border: 1px solid var(--success); }
-.risk-badge.new { background: rgba(0, 180, 255, 0.15); color: var(--info); border: 1px solid var(--info); animation: pulse-info 2.5s infinite; }
+.risk-badge.high { background: rgba(255, 42, 109, 0.25); color: var(--danger); border: 1px solid var(--danger); }
+.risk-badge.med { background: rgba(255, 215, 0, 0.25); color: var(--warning); border: 1px solid var(--warning); }
+.risk-badge.ok { background: rgba(0, 255, 157, 0.15); color: var(--success); border: 1px solid var(--success); }
+.risk-badge.new { background: rgba(0, 180, 255, 0.20); color: var(--info); border: 1px solid var(--info); animation: pulse-info 2.5s infinite; }
 
 .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -389,22 +402,22 @@ button:active { transform: scale(0.96); }
   text-align: center;
 }
 
-.status-btn.paid-daily { background: rgba(0, 255, 157, 0.1); color: var(--success); border: 1px solid var(--success); }
+.status-btn.paid-daily { background: rgba(0, 255, 157, 0.12); color: var(--success); border: 1px solid var(--success); }
 .status-btn.paid-daily:hover { background: var(--success); color: var(--bg-dark); box-shadow: 0 0 15px var(--success-glow); }
 
-.status-btn.paid-6days { background: rgba(0, 243, 255, 0.1); color: var(--primary); border: 1px solid var(--primary); }
+.status-btn.paid-6days { background: rgba(0, 243, 255, 0.12); color: var(--primary); border: 1px solid var(--primary); }
 .status-btn.paid-6days:hover { background: var(--primary); color: #001318; box-shadow: 0 0 15px var(--primary-glow); }
 
-.status-btn.paid-weekly { background: rgba(255, 215, 0, 0.1); color: var(--warning); border: 1px solid var(--warning); }
+.status-btn.paid-weekly { background: rgba(255, 215, 0, 0.12); color: var(--warning); border: 1px solid var(--warning); }
 .status-btn.paid-weekly:hover { background: var(--warning); color: var(--bg-dark); box-shadow: 0 0 15px var(--warning-glow); }
 
-.status-btn.paid-custom { background: rgba(0, 119, 255, 0.12); color: var(--secondary); border: 1px solid var(--secondary); }
+.status-btn.paid-custom { background: rgba(0, 119, 255, 0.14); color: var(--secondary); border: 1px solid var(--secondary); }
 .status-btn.paid-custom:hover { background: var(--secondary); color: white; box-shadow: 0 0 15px var(--secondary-glow); }
 
-.status-btn.unpaid { background: rgba(255, 42, 109, 0.1); color: var(--danger); border: 1px solid var(--danger); }
+.status-btn.unpaid { background: rgba(255, 42, 109, 0.12); color: var(--danger); border: 1px solid var(--danger); }
 .status-btn.unpaid:hover { background: var(--danger); color: white; box-shadow: 0 0 15px var(--danger-glow); }
 
-.status-btn.adv { background: rgba(0, 243, 255, 0.06); color: var(--primary); border: 1px dashed var(--primary); flex: 0 1 auto; min-width: 70px; }
+.status-btn.adv { background: rgba(0, 243, 255, 0.08); color: var(--primary); border: 1px dashed var(--primary); flex: 0 1 auto; min-width: 70px; }
 .status-btn.adv:hover { background: rgba(0, 243, 255, 0.18); box-shadow: 0 0 12px var(--primary-glow); }
 
 .icon-btn {
@@ -412,7 +425,7 @@ button:active { transform: scale(0.96); }
   height: 40px;
   border-radius: 8px;
   border: 1px solid rgba(0, 243, 255, 0.2);
-  background: rgba(10, 20, 24, 0.92);
+  background: rgba(10, 20, 24, 0.70);
   color: var(--text-muted);
   display: flex;
   align-items: center;
@@ -473,7 +486,7 @@ button:active { transform: scale(0.96); }
 }
 .modal:not(.hidden) { opacity: 1; pointer-events: all; }
 .modal-content {
-  background: rgba(6, 13, 16, 0.98);
+  background: rgba(6, 13, 16, 0.97);
   border: 1px solid var(--primary);
   border-radius: 20px;
   padding: 30px;
@@ -500,7 +513,7 @@ button:active { transform: scale(0.96); }
   padding: 12px 6px;
   border-radius: 10px;
   border: 1px solid rgba(0, 243, 255, 0.25);
-  background: rgba(10, 20, 24, 0.92);
+  background: rgba(10, 20, 24, 0.80);
   color: var(--text-main);
   font-weight: 700;
   font-size: 12px;
@@ -563,7 +576,7 @@ button:active { transform: scale(0.96); }
   border-radius: 6px;
   margin-top: 4px;
 }
-.days-remaining-badge.active { background: rgba(0, 255, 157, 0.15); color: var(--success); border: 1px solid var(--success); }
+.days-remaining-badge.active { background: rgba(0, 255, 157, 0.18); color: var(--success); border: 1px solid var(--success); }
 
 .toast {
   position: fixed;
@@ -604,7 +617,7 @@ footer {
   letter-spacing: 3px;
   border-top: 1px solid rgba(0, 243, 255, 0.15);
   margin-top: 20px;
-  background: linear-gradient(180deg, transparent, rgba(2, 6, 8, 0.70));
+  background: linear-gradient(180deg, transparent, rgba(2, 6, 8, 0.60));
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
 }
 
